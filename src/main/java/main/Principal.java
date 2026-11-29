@@ -18,7 +18,11 @@ public class Principal
 //        
 //        c.iniciar();
 
+
         ControladorCompetencia c2 = new ControladorCompetencia();
-        c2.iniciar();
+        ControladorMenu menu = new ControladorMenu();
+        //c2.iniciar();
+        menu.iniciar();
+        
     }
 }

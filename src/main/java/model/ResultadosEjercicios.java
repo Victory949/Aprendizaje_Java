@@ -15,7 +15,11 @@ public class ResultadosEjercicios {
     private String[][] respuestas;
     private int intento = 1;
     //variables para estado
-    private int acierto,fallo,nulo;
+    private int acierto = 1;
+    private int fallo = 2;
+    private int nulo = 0; //sin responder
+    
+    
 
     public ResultadosEjercicios(int capitulos, int ejerciciosCapitulo) {
         estados =  new int[capitulos][ejerciciosCapitulo];
