@@ -138,9 +138,15 @@ public class ControladorLibro  implements ActionListener{
         }
         
         indice = nuevo;
-        if (p.tipo == LECCION)
+        switch(p.tipo)
         {
-            mostrarLeccion(p.cap);
+            case LECCION:
+                mostrarLeccion(p.cap);
+                break;
+                
+            case ACTIVIDAD:
+                mostrarActividad(p.cap, p.act);
+                break;
         }
         
         vLibro.setNavegacion(indice > 0 , indice < paginas.size() - 1);
@@ -154,6 +160,20 @@ public class ControladorLibro  implements ActionListener{
                 texto[0],
                 texto.length > 1 ? texto[1] : "",
                 l.getEjemplos());
+        
+        vLibro.mostrarPantalla("LECCION");
+    }
+    
+    public void mostrarActividad(int c, int a)
+    {
+        
+        Leccion leccion = libro.getLeccion(c);
+        Ejercicios ejercicio = leccion.getEjercicios(a);
+        String cabecera = "Capitulo "+ (c + 1) + " . Actividad " + (a + 1)
+                + " de "+ leccion.totalEjercicios();
+        
+        vLibro.mostrarActividad(cabecera, ejercicio.tipo(), ejercicio.getEnunciado(), ejercicio.opciones());
+        
     }
     
     

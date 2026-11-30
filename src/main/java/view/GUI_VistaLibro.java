@@ -26,6 +26,40 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         pnlCentro.setLayout(new java.awt.CardLayout());
         pnlCentro.add(pnlLeccion, "LECCION");
         pnlCentro.add(pnlActividad, "ACTIVIDAD");
+        pnlOpciones.setLayout(new javax.swing.BoxLayout(pnlOpciones, javax.swing.BoxLayout.Y_AXIS));
+    }
+    
+    private javax.swing.ButtonGroup grupo = new javax.swing.ButtonGroup();
+    
+    public void mostrarPantalla(String nombre)
+    {
+        ((java.awt.CardLayout) pnlCentro.getLayout()).show(pnlCentro, nombre);
+        
+        
+    }
+    
+    public void mostrarActividad(String cabecera, String tipo, String enunciado, String[]opciones)
+    {
+        lblEncabezado.setText(cabecera + " . "+ tipo);
+        txtEnunciado.setText(enunciado);
+        txtEnunciado.setCaretPosition(0);
+        
+        pnlOpciones.removeAll();
+        grupo = new javax.swing.ButtonGroup();
+        for (String texto : opciones)
+        {
+            javax.swing.JRadioButton rb = new javax.swing.JRadioButton(texto);
+            grupo.add(rb);
+            pnlOpciones.add(rb);
+        }
+        
+        txtRespuesta.setText("");
+        txtRespuesta.setVisible(opciones.length == 0);
+        pnlOpciones.revalidate();
+        pnlOpciones.repaint();
+        
+        mostrarPantalla("ACTIVIDAD");
+        
     }
     
     public void mostrarLecciones(String titulo, String objetivo, String explicacion, String ejemplo)
@@ -252,6 +286,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         btnSiguiente.setActionCommand("SIGUIENTE");
         btnAnterior.setActionCommand("ANTERIOR");
         btnMenu.setActionCommand("MENU");
+        
         
         btnSiguiente.addActionListener(listener);
         btnAnterior.addActionListener(listener);
