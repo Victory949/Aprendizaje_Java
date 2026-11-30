@@ -59,6 +59,33 @@ public class ControladorLibro  implements ActionListener{
     private ArrayList<Pagina> paginas = new ArrayList<>();
     private int indice = 0;
     
+    
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        
+        switch(e.getActionCommand())
+        {
+            case "MENU":
+                vLibro.setVisible(false);
+                menu.mostrarMenu();
+                        
+                break;
+                
+            case "SIGUIENTE":
+                irAPagina(indice + 1);
+                break;
+                
+            case "ANTERIOR":
+                irAPagina(indice - 1);
+                break;
+                
+            
+        }
+        
+        
+    }
+    
     private void crearResultados()// metodo para crear resultados, es provicional
     {
         int max = 0;
@@ -87,6 +114,7 @@ public class ControladorLibro  implements ActionListener{
     
     public void abrir()
     {
+        irAPagina(0);
         vLibro.setLocationRelativeTo(null);
         vLibro.setVisible(true);
     }
@@ -95,23 +123,37 @@ public class ControladorLibro  implements ActionListener{
     {
         vLibro.dispose();
     }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        
-        switch(e.getActionCommand())
+    
+    public void irAPagina(int nuevo)
+    {
+        Pagina p;
+        try
         {
-            case "MENU":
-                vLibro.setVisible(false);
-                menu.mostrarMenu();
-                        System.out.println("Páginas: " + paginas.size());   // debe dar 22
-                        
-                break;
-                
-            
+            p = paginas.get(nuevo);
+        }
+        catch(IndexOutOfBoundsException ex)
+        {
+            vLibro.mostrarMensaje("No hay mas paginas en esa direccion");
+            return;
         }
         
+        indice = nuevo;
+        if (p.tipo == LECCION)
+        {
+            mostrarLeccion(p.cap);
+        }
         
+        vLibro.setNavegacion(indice > 0 , indice < paginas.size() - 1);
+    }
+    
+    public void mostrarLeccion(int c)
+    {
+        Leccion l = libro.getLeccion(c);
+        String[] texto = l.getTexto();
+        vLibro.mostrarLecciones("Capitulo "+ (c + 1)+ ": "+l.getTitulo(),
+                texto[0],
+                texto.length > 1 ? texto[1] : "",
+                l.getEjemplos());
     }
     
     
