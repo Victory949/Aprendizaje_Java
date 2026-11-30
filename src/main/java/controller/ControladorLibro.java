@@ -4,6 +4,7 @@
  */
 package controller;
 
+import java.util.ArrayList;
 import java.awt.event.ActionListener;
 import view.GUI_VistaLibro;
 import view.GUI_VistaMenu;
@@ -19,6 +20,10 @@ public class ControladorLibro  implements ActionListener{
     private Libro libro = new Contenido().crearLibro();
     private ResultadosEjercicios resultados;
     private String[][] respuestasDadas;
+    private int LECCION =0;
+    private int ACTIVIDAD = 1;
+    private int RES_CAP = 2;
+    private int RES_TOTAL = 3;
     private int intento = 1;
     
     
@@ -33,11 +38,28 @@ public class ControladorLibro  implements ActionListener{
         //reloj.setActionCommand("TICK");
         //animacion.setActionCommand("PASO");
         crearResultados();
+        construirPaginas();
         vLibro.addLibroListener(this);
         
     }
     
-    private void crearResultados()
+    private class Pagina
+    {
+        int tipo, cap, act;
+
+        public Pagina(int tipo, int cap, int act) {
+            this.tipo = tipo;
+            this.cap = cap;
+            this.act = act;
+        }
+        
+        
+    }
+    
+    private ArrayList<Pagina> paginas = new ArrayList<>();
+    private int indice = 0;
+    
+    private void crearResultados()// metodo para crear resultados, es provicional
     {
         int max = 0;
         for (int i = 0; i < libro.totalLecciones(); i++)
@@ -47,6 +69,20 @@ public class ControladorLibro  implements ActionListener{
         }
         resultados = new ResultadosEjercicios(libro.totalLecciones(), max);
         respuestasDadas = new String[libro.totalLecciones()][max];
+    }
+    
+    private void construirPaginas()
+    {
+        for (int i = 0; i < libro.totalLecciones(); i++)
+        {
+            paginas.add(new Pagina(LECCION, i, 0));
+            for (int j = 0; j < libro.getLeccion(i).totalEjercicios(); j++)
+            {
+                paginas.add(new Pagina(ACTIVIDAD, i, j));
+            }
+            paginas.add(new Pagina(RES_CAP, i, 0));
+        }
+        paginas.add(new Pagina(RES_TOTAL, 0, 0));
     }
     
     public void abrir()
@@ -68,8 +104,8 @@ public class ControladorLibro  implements ActionListener{
             case "MENU":
                 vLibro.setVisible(false);
                 menu.mostrarMenu();
-                        System.out.println("Capítulos: " + libro.totalLecciones());        // 3
-                        System.out.println("Ejercicios: " + libro.totalEjerciciosLibro()); // 15
+                        System.out.println("Páginas: " + paginas.size());   // debe dar 22
+                        
                 break;
                 
             
