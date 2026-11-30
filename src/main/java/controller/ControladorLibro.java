@@ -20,11 +20,12 @@ public class ControladorLibro  implements ActionListener{
     private Libro libro = new Contenido().crearLibro();
     private ResultadosEjercicios resultados;
     private String[][] respuestasDadas;
-    private int LECCION =0;
-    private int ACTIVIDAD = 1;
-    private int RES_CAP = 2;
-    private int RES_TOTAL = 3;
-    private int intento = 1;
+    private int aciertos;
+    private final int LECCION =0;
+    private final int ACTIVIDAD = 1;
+    private final int RES_CAP = 2;
+    private final int RES_TOTAL = 3;
+    private final int intento = 1;
     
     
     
@@ -79,6 +80,9 @@ public class ControladorLibro  implements ActionListener{
             case "ANTERIOR":
                 irAPagina(indice - 1);
                 break;
+                
+            case "COMPROBAR":
+                comprobar();
                 
             
         }
@@ -173,6 +177,82 @@ public class ControladorLibro  implements ActionListener{
                 + " de "+ leccion.totalEjercicios();
         
         vLibro.mostrarActividad(cabecera, ejercicio.tipo(), ejercicio.getEnunciado(), ejercicio.opciones());
+        String dada = respuestasDadas[c][a];
+        if(dada !=null)
+        {
+            vLibro.mostrarRespuestaDada(dada);
+            vLibro.mostrarRetroalimentacion(ejercicio.evaluar(dada), ejercicio.correccion(dada));
+            vLibro.bloqueo();
+        }
+        
+        actualizarContadores();
+        
+        
+        
+    }
+    
+    private int totalAciertos()
+    {
+        int total = 0;
+        for (int i = 0; i < libro.totalLecciones(); i++)
+        {
+            total += resultados.getAciertos(i);
+            
+        }
+        return total;
+    }
+    
+    private int totalRespondidas()
+    {
+        int total = 0;
+        for(int i = 0; i<libro.totalLecciones(); i++)
+        {
+            total += resultados.cantRespuestas(i);
+        }
+        return total;
+    }
+    
+    private void actualizarContadores()
+    {
+        vLibro.actualizarContadores(totalAciertos(), totalRespondidas() - totalAciertos());
+    }
+    
+    private void comprobar()
+    {
+        Pagina p = paginas.get(indice);
+        if (p.tipo != ACTIVIDAD)
+        {
+            return;
+        }
+        
+        Ejercicios ejercicio = libro.getLeccion(p.cap).getEjercicios(p.act);
+        String respuesta = vLibro.getRespuesta();
+        
+        if (respuesta == null || respuesta.trim().isEmpty())
+        {
+            vLibro.mostrarMensaje("Elija o escribe una respuesta antes de comprobar");
+            return;
+        }
+        
+        if(respuestasDadas[p.cap][p.act] != null)
+        {
+            vLibro.mostrarMensaje("Esta actividad ya fye contada");
+            return;
+        }
+        
+        Evaluable evaluable = ejercicio;
+        boolean correcta = evaluable.evaluar(respuesta);
+        
+        if(resultados.registroEstado(p.cap, p.act, correcta, respuesta))
+        {
+            respuestasDadas[p.cap][p.act] = respuesta;
+            vLibro.mostrarRetroalimentacion(correcta, evaluable.correccion(respuesta));
+            vLibro.bloqueo();
+            actualizarContadores();
+        }
+        
+        
+        
         
     }
     
