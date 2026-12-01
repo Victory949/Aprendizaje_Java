@@ -22,6 +22,7 @@ public class ControladorCompetencia implements ActionListener{
     private GUI_VistaModo vModo = new GUI_VistaModo();
     private GUI_VistaCompetencia vCompetencia= new GUI_VistaCompetencia();
     private GUI_VistaResultadosCompetencia vResultado= new GUI_VistaResultadosCompetencia();
+    private ControladorMenu menu;
     
     private Servidor server;
     private Cliente client;
@@ -31,8 +32,9 @@ public class ControladorCompetencia implements ActionListener{
     private boolean jugando;
     private long inicio;
 
-    public ControladorCompetencia()
+    public ControladorCompetencia(ControladorMenu menu)
     {
+        this.menu=menu;
         
         reloj.setActionCommand("TICK");
         vModo.addModoListener(this);
@@ -73,6 +75,9 @@ public class ControladorCompetencia implements ActionListener{
                 if(jugando){
                     vCompetencia.actTiempo((int)((System.currentTimeMillis()-inicio)/1000));
                 }
+                break;
+            case "MENU":
+                regresarMenuPrincipal();
                 break;
         }
     }
@@ -233,5 +238,37 @@ public class ControladorCompetencia implements ActionListener{
         vModo.mostrarMensaje("");
         vModo.setLocationRelativeTo(null);
         vModo.setVisible(true);
+    }
+    
+    private void regresarMenuPrincipal()
+    {
+        limpiarPartida();
+        
+        vModo.setVisible(false);
+        vResultado.setVisible(false);
+        vCompetencia.setVisible(false);
+        
+        menu.mostrarMenu();
+    }
+    
+    private void limpiarPartida() {
+
+        reloj.stop();
+
+        jugando = false;
+
+        if (client != null) {
+
+            client.cerrar();
+
+            client = null;
+        }
+
+        if (server != null) {
+
+            server.cerrar();
+
+            server = null;
+        }
     }
 }

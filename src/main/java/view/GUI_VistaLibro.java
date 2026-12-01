@@ -14,7 +14,6 @@ import javax.swing.JOptionPane;
  */
 public class GUI_VistaLibro extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_VistaLibro.class.getName());
 
     /**
      * Creates new form GUI_VistaLibro
@@ -388,6 +387,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         jScrollPane3.setForeground(new java.awt.Color(255, 255, 255));
 
+        txtEjemplo.setEditable(false);
         txtEjemplo.setBackground(new java.awt.Color(40, 84, 107));
         txtEjemplo.setColumns(20);
         txtEjemplo.setForeground(new java.awt.Color(255, 255, 255));
@@ -397,12 +397,14 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         jScrollPane2.setBackground(new java.awt.Color(39, 84, 107));
         jScrollPane2.setForeground(new java.awt.Color(255, 255, 255));
 
+        txtExplicacion.setEditable(false);
         txtExplicacion.setBackground(new java.awt.Color(40, 84, 107));
         txtExplicacion.setColumns(20);
         txtExplicacion.setForeground(new java.awt.Color(255, 255, 255));
         txtExplicacion.setRows(5);
         jScrollPane2.setViewportView(txtExplicacion);
 
+        txtObjetivo.setEditable(false);
         txtObjetivo.setBackground(new java.awt.Color(40, 84, 107));
         txtObjetivo.setColumns(20);
         txtObjetivo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -456,6 +458,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         jScrollPane4.setBackground(new java.awt.Color(40, 84, 107));
 
+        txtEnunciado.setEditable(false);
         txtEnunciado.setBackground(new java.awt.Color(40, 84, 107));
         txtEnunciado.setColumns(20);
         txtEnunciado.setForeground(new java.awt.Color(255, 255, 255));
@@ -647,27 +650,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_VistaLibro().setVisible(true));
-    }
+    
 
     public void addLibroListener(ActionListener listener) {
         btnSiguiente.setActionCommand("SIGUIENTE");

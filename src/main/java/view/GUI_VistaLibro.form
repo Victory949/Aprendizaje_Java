@@ -318,6 +318,7 @@
               <SubComponents>
                 <Component class="javax.swing.JTextArea" name="txtEjemplo">
                   <Properties>
+                    <Property name="editable" type="boolean" value="false"/>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="6b" green="54" red="28" type="rgb"/>
                     </Property>
@@ -347,6 +348,7 @@
               <SubComponents>
                 <Component class="javax.swing.JTextArea" name="txtExplicacion">
                   <Properties>
+                    <Property name="editable" type="boolean" value="false"/>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="6b" green="54" red="28" type="rgb"/>
                     </Property>
@@ -361,6 +363,7 @@
             </Container>
             <Component class="javax.swing.JTextArea" name="txtObjetivo">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="6b" green="54" red="28" type="rgb"/>
                 </Property>
@@ -439,6 +442,7 @@
               <SubComponents>
                 <Component class="javax.swing.JTextArea" name="txtEnunciado">
                   <Properties>
+                    <Property name="editable" type="boolean" value="false"/>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="6b" green="54" red="28" type="rgb"/>
                     </Property>

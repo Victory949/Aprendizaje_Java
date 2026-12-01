@@ -48,7 +48,7 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
     
     public void actTiempo(int seg)
     {
-        lblTiempo.setText(String.format("%02d:02d", seg/60, seg%60));
+        lblTiempo.setText(String.format("%02d:%02d", seg/60, seg%60));
     }
     
     public void bloqueo()
@@ -93,7 +93,6 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
         lblModo = new javax.swing.JLabel();
         lblJugador = new javax.swing.JLabel();
         lblMensaje = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -103,15 +102,13 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
 
         lblTiempo.setFont(new java.awt.Font("Arial Black", 0, 24)); // NOI18N
         lblTiempo.setForeground(new java.awt.Color(255, 255, 255));
-        lblTiempo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblTiempo.png"))); // NOI18N
-        pnlBack.add(lblTiempo, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 70, 450, -1));
+        pnlBack.add(lblTiempo, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 70, 280, 40));
 
         lblObjetivo.setBackground(new java.awt.Color(0, 51, 255));
         lblObjetivo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblObjetivo.setForeground(new java.awt.Color(255, 255, 255));
-        lblObjetivo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblObjetivo.png"))); // NOI18N
         lblObjetivo.setFocusable(false);
-        pnlBack.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 460, 47));
+        pnlBack.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, 460, 47));
 
         txtCodigo.setBackground(new java.awt.Color(69, 95, 122));
         txtCodigo.setColumns(20);
@@ -134,25 +131,19 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
         lblModo.setBackground(new java.awt.Color(255, 255, 255));
         lblModo.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
         lblModo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblModo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblModo.png"))); // NOI18N
         lblModo.setToolTipText("");
         lblModo.setFocusable(false);
         lblModo.setRequestFocusEnabled(false);
         lblModo.setVerifyInputWhenFocusTarget(false);
-        pnlBack.add(lblModo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+        pnlBack.add(lblModo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 80, 50));
 
         lblJugador.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18)); // NOI18N
         lblJugador.setForeground(new java.awt.Color(255, 255, 255));
-        lblJugador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblJugador.png"))); // NOI18N
-        pnlBack.add(lblJugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 30, 450, -1));
+        pnlBack.add(lblJugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 30, 450, 30));
 
         lblMensaje.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblMensaje.setForeground(new java.awt.Color(255, 255, 255));
-        lblMensaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblMensaje.png"))); // NOI18N
-        pnlBack.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, -1, -1));
-
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/pnlBack.png"))); // NOI18N
-        pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -30, 660, 470));
+        pnlBack.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 440, 40));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -178,7 +169,6 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnTerminar;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblJugador;
     private javax.swing.JLabel lblMensaje;

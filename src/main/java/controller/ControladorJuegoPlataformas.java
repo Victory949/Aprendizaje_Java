@@ -10,7 +10,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.Timer;
 import model.*;
-import view.GUI_VistaJuegoPlataformas;
+import view.*;
 
 /**
  *
@@ -19,11 +19,14 @@ import view.GUI_VistaJuegoPlataformas;
 public class ControladorJuegoPlataformas implements ActionListener,KeyListener{
     private Juego game = new Juego();
     private GUI_VistaJuegoPlataformas view = new GUI_VistaJuegoPlataformas();
+    private ControladorMenu menu;
     private Timer reloj = new Timer(16, this);
     private boolean izq,der=false;
     
-    public ControladorJuegoPlataformas()
+    public ControladorJuegoPlataformas(ControladorMenu menu)
     {
+        
+        this.menu=menu;
         reloj.setActionCommand("TICK");
         view.addJuegoListener(this);
         view.addTecladoListener(this);
@@ -31,6 +34,10 @@ public class ControladorJuegoPlataformas implements ActionListener,KeyListener{
     
     public void iniciar()
     {
+        game.reiniciar();
+        izq=false;
+        der=false;
+        
         view.construirEscena(game);
         view.mostrarMensaje("Recoge los bloques y llévalor a su definición");
         view.setLocationRelativeTo(null);
@@ -94,7 +101,12 @@ public class ControladorJuegoPlataformas implements ActionListener,KeyListener{
                 break;
                 
             case KeyEvent.VK_0:
-                System.exit(0);
+                reloj.stop();
+                izq=false;
+                der=false;
+                
+                view.setVisible(false);
+                menu.mostrarMenu();
                 break;
 
         }
