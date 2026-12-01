@@ -6,7 +6,7 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import view.GUI_VistaMenu;
+import view.*;
 
 /**
  *
@@ -16,10 +16,15 @@ public class ControladorMenu implements ActionListener{
     
     private GUI_VistaMenu vMenu = new GUI_VistaMenu();
     private ControladorLibro libro;
+    private ControladorCompetencia cc;
+    private ControladorJuegoPlataformas cjp;
+
     
     public ControladorMenu()
     {
         libro = new ControladorLibro(this);
+        cc = new ControladorCompetencia(this);
+        cjp = new ControladorJuegoPlataformas(this);
         vMenu.addMenuListener(this);
     }
     
@@ -41,8 +46,15 @@ public class ControladorMenu implements ActionListener{
                 break;
                 
             case "SALIR":
-                libro.cerrar();
-                vMenu.dispose();
+                System.exit(0);
+                break;
+            case "MULTIJUGADOR":
+                vMenu.setVisible(false);
+                cc.iniciar();
+                break;
+            case "PLATAFORMAS":
+                vMenu.setVisible(false);
+                cjp.iniciar();
                 break;
                 
         }
@@ -50,6 +62,7 @@ public class ControladorMenu implements ActionListener{
     
     public void mostrarMenu()
     {
+        vMenu.setLocationRelativeTo(null);
         vMenu.setVisible(true);
     }
     

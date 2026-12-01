@@ -12,7 +12,6 @@ import java.awt.event.ActionListener;
  */
 public class GUI_VistaMenu extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_VistaMenu.class.getName());
 
     /**
      * Creates new form GUI_VistaMenu
@@ -34,13 +33,15 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        txtInformacion = new javax.swing.JTextArea();
         btnIniciar = new javax.swing.JButton();
+        btnMultijugador = new javax.swing.JButton();
+        btnPlataformas = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         btnActividades = new javax.swing.JButton();
         btnResultados = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblIcon = new javax.swing.JLabel();
+        lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -55,12 +56,12 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         lblSubtitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/lblSubtitulo.png"))); // NOI18N
         jPanel1.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 190, 160, -1));
 
-        jTextArea1.setBackground(new java.awt.Color(18, 39, 58));
-        jTextArea1.setColumns(20);
-        jTextArea1.setForeground(new java.awt.Color(255, 255, 255));
-        jTextArea1.setRows(5);
-        jTextArea1.setText("Libro interactivo educativo para aprender y practicar estructuras de \ncontrol de flujo en Java de manera clara, visual y progresiva.\n\nGerald Amador\nVictory Hidalgo\nEvan Alvarado");
-        jScrollPane1.setViewportView(jTextArea1);
+        txtInformacion.setBackground(new java.awt.Color(18, 39, 58));
+        txtInformacion.setColumns(20);
+        txtInformacion.setForeground(new java.awt.Color(255, 255, 255));
+        txtInformacion.setRows(5);
+        txtInformacion.setText("Libro interactivo educativo para aprender y practicar estructuras de \ncontrol de flujo en Java de manera clara, visual y progresiva.\n\nGerald Amador\nVictory Hidalgo\nEvan Alvarado");
+        jScrollPane1.setViewportView(txtInformacion);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 407, 100));
 
@@ -72,6 +73,16 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnIniciar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
         btnIniciar.addActionListener(this::btnIniciarActionPerformed);
         jPanel1.add(btnIniciar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 360, 154, -1));
+
+        btnMultijugador.setBackground(new java.awt.Color(51, 204, 255));
+        btnMultijugador.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnMultijugador.setText("Modo Multijugador");
+        jPanel1.add(btnMultijugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 490, 180, 30));
+
+        btnPlataformas.setBackground(new java.awt.Color(51, 204, 255));
+        btnPlataformas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPlataformas.setText("Modo Plataformas");
+        jPanel1.add(btnPlataformas, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 490, 160, 30));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnSalir.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
@@ -96,11 +107,11 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnResultados.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnResultados_seleccionado.png"))); // NOI18N
         jPanel1.add(btnResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 430, -1, -1));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/icono_codigo.png"))); // NOI18N
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 60, -1, -1));
+        lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/icono_codigo.png"))); // NOI18N
+        jPanel1.add(lblIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 60, -1, -1));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/fondo.png"))); // NOI18N
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 480, -1));
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/fondo.png"))); // NOI18N
+        jPanel1.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 480, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -110,7 +121,9 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 518, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 535, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -123,27 +136,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_VistaMenu().setVisible(true));
-    }
+    
     
     public void addMenuListener(ActionListener listener)
     {
@@ -151,11 +144,15 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnSalir.setActionCommand("SALIR");
         btnActividades.setActionCommand("ACTIVIDADES");
         btnResultados.setActionCommand("RESULTADOS");
+        btnMultijugador.setActionCommand("MULTIJUGADOR");
+        btnPlataformas.setActionCommand("PLATAFORMAS");
         
         btnIniciar.addActionListener(listener);
         btnSalir.addActionListener(listener);
         btnActividades.addActionListener(listener);
         btnResultados.addActionListener(listener);
+        btnMultijugador.addActionListener(listener);
+        btnPlataformas.addActionListener(listener);
         
         
     }
@@ -163,14 +160,16 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActividades;
     private javax.swing.JButton btnIniciar;
+    private javax.swing.JButton btnMultijugador;
+    private javax.swing.JButton btnPlataformas;
     private javax.swing.JButton btnResultados;
     private javax.swing.JButton btnSalir;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblIcon;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JTextArea txtInformacion;
     // End of variables declaration//GEN-END:variables
 }

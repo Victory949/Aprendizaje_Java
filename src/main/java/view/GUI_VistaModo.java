@@ -28,7 +28,9 @@ public class GUI_VistaModo extends javax.swing.JFrame {
     {
         btnCrear.setActionCommand("CREAR");
         btnUnirse.setActionCommand("UNIRSE");
+        btnMenu.setActionCommand("MENU");
         
+        btnMenu.addActionListener(listener);
         btnCrear.addActionListener(listener);
         btnUnirse.addActionListener(listener);
     }
@@ -76,6 +78,7 @@ public class GUI_VistaModo extends javax.swing.JFrame {
         txtIp = new javax.swing.JTextField();
         lblPersonaje = new javax.swing.JLabel();
         lblSuelo = new javax.swing.JLabel();
+        btnMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(760, 465));
@@ -165,7 +168,7 @@ public class GUI_VistaModo extends javax.swing.JFrame {
         txtIp.setText("Insertar Ip");
         txtIp.addActionListener(this::txtIpActionPerformed);
         pnlBack.add(txtIp);
-        txtIp.setBounds(336, 316, 66, 20);
+        txtIp.setBounds(336, 316, 70, 20);
 
         lblPersonaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/quieto_diseno.png"))); // NOI18N
         pnlBack.add(lblPersonaje);
@@ -176,6 +179,12 @@ public class GUI_VistaModo extends javax.swing.JFrame {
         lblSuelo.setOpaque(true);
         pnlBack.add(lblSuelo);
         lblSuelo.setBounds(0, 410, 963, 150);
+
+        btnMenu.setBackground(new java.awt.Color(0, 153, 204));
+        btnMenu.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        btnMenu.setText("Menú");
+        pnlBack.add(btnMenu);
+        btnMenu.setBounds(30, 20, 72, 25);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -206,6 +215,7 @@ public class GUI_VistaModo extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCrear;
+    private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnUnirse;
     private javax.swing.ButtonGroup btngModos;
     private javax.swing.JLabel lblPersonaje;

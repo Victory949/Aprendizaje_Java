@@ -83,6 +83,7 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         lblPlataforma5 = new javax.swing.JLabel();
         lblPlataforma6 = new javax.swing.JLabel();
         lblMensaje = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -250,6 +251,12 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         pnlBack.add(lblMensaje);
         lblMensaje.setBounds(260, 10, 440, 30);
 
+        jLabel1.setFont(new java.awt.Font("Arial Black", 0, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Regresar al Menú: 0");
+        pnlBack.add(jLabel1);
+        jLabel1.setBounds(700, 10, 170, 21);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -276,6 +283,7 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblBloqueIf1;
     private javax.swing.JLabel lblBloqueIf2;
     private javax.swing.JLabel lblBloqueIfElse1;
