@@ -32,9 +32,10 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
+        btnIniciar1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtInformacion = new javax.swing.JTextArea();
-        btnIniciar = new javax.swing.JButton();
+        btnSimulador = new javax.swing.JButton();
         btnMultijugador = new javax.swing.JButton();
         btnPlataformas = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -56,6 +57,15 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         lblSubtitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/lblSubtitulo.png"))); // NOI18N
         jPanel1.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 190, 160, -1));
 
+        btnIniciar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
+        btnIniciar1.setBorderPainted(false);
+        btnIniciar1.setContentAreaFilled(false);
+        btnIniciar1.setFocusPainted(false);
+        btnIniciar1.setFocusable(false);
+        btnIniciar1.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
+        btnIniciar1.addActionListener(this::btnIniciar1ActionPerformed);
+        jPanel1.add(btnIniciar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 154, -1));
+
         txtInformacion.setEditable(false);
         txtInformacion.setBackground(new java.awt.Color(18, 39, 58));
         txtInformacion.setColumns(20);
@@ -66,24 +76,24 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 407, 100));
 
-        btnIniciar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
-        btnIniciar.setBorderPainted(false);
-        btnIniciar.setContentAreaFilled(false);
-        btnIniciar.setFocusPainted(false);
-        btnIniciar.setFocusable(false);
-        btnIniciar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
-        btnIniciar.addActionListener(this::btnIniciarActionPerformed);
-        jPanel1.add(btnIniciar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 360, 154, -1));
+        btnSimulador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
+        btnSimulador.setBorderPainted(false);
+        btnSimulador.setContentAreaFilled(false);
+        btnSimulador.setFocusPainted(false);
+        btnSimulador.setFocusable(false);
+        btnSimulador.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
+        btnSimulador.addActionListener(this::btnSimuladorActionPerformed);
+        jPanel1.add(btnSimulador, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 360, 154, -1));
 
         btnMultijugador.setBackground(new java.awt.Color(51, 204, 255));
         btnMultijugador.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnMultijugador.setText("Modo Multijugador");
-        jPanel1.add(btnMultijugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 490, 180, 30));
+        jPanel1.add(btnMultijugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 490, 180, 30));
 
         btnPlataformas.setBackground(new java.awt.Color(51, 204, 255));
         btnPlataformas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnPlataformas.setText("Modo Plataformas");
-        jPanel1.add(btnPlataformas, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 490, 160, 30));
+        jPanel1.add(btnPlataformas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 490, 160, 30));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnSalir.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
@@ -91,7 +101,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnSalir.setFocusPainted(false);
         btnSalir.setFocusable(false);
         btnSalir.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnSalir_seleccionado.png"))); // NOI18N
-        jPanel1.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 360, -1, 48));
+        jPanel1.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 360, -1, 48));
 
         btnActividades.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnActividades.png"))); // NOI18N
         btnActividades.setBorderPainted(false);
@@ -99,14 +109,14 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnActividades.setFocusPainted(false);
         btnActividades.setFocusable(false);
         btnActividades.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnActividades_seleccionado.png"))); // NOI18N
-        jPanel1.add(btnActividades, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 430, -1, 47));
+        jPanel1.add(btnActividades, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 430, -1, 47));
 
         btnResultados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnResultados.png"))); // NOI18N
         btnResultados.setBorderPainted(false);
         btnResultados.setContentAreaFilled(false);
         btnResultados.setFocusPainted(false);
         btnResultados.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnResultados_seleccionado.png"))); // NOI18N
-        jPanel1.add(btnResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 430, -1, -1));
+        jPanel1.add(btnResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 430, -1, -1));
 
         lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/icono_codigo.png"))); // NOI18N
         jPanel1.add(lblIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 60, -1, -1));
@@ -130,9 +140,13 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarActionPerformed
+    private void btnSimuladorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimuladorActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnIniciarActionPerformed
+    }//GEN-LAST:event_btnSimuladorActionPerformed
+
+    private void btnIniciar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciar1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIniciar1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -141,30 +155,34 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
     
     public void addMenuListener(ActionListener listener)
     {
-        btnIniciar.setActionCommand("INICIAR");
+        btnSimulador.setActionCommand("INICIAR");
         btnSalir.setActionCommand("SALIR");
         btnActividades.setActionCommand("ACTIVIDADES");
         btnResultados.setActionCommand("RESULTADOS");
         btnMultijugador.setActionCommand("MULTIJUGADOR");
         btnPlataformas.setActionCommand("PLATAFORMAS");
+        btnSimulador.setActionCommand("SIMULADOR");
         
-        btnIniciar.addActionListener(listener);
+        
+        btnSimulador.addActionListener(listener);
         btnSalir.addActionListener(listener);
         btnActividades.addActionListener(listener);
         btnResultados.addActionListener(listener);
         btnMultijugador.addActionListener(listener);
         btnPlataformas.addActionListener(listener);
+        btnSimulador.addActionListener(listener);
         
         
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActividades;
-    private javax.swing.JButton btnIniciar;
+    private javax.swing.JButton btnIniciar1;
     private javax.swing.JButton btnMultijugador;
     private javax.swing.JButton btnPlataformas;
     private javax.swing.JButton btnResultados;
     private javax.swing.JButton btnSalir;
+    private javax.swing.JButton btnSimulador;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFondo;
