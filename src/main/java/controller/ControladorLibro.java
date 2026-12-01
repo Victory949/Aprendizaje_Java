@@ -25,7 +25,7 @@ public class ControladorLibro  implements ActionListener{
     private final int ACTIVIDAD = 1;
     private final int RES_CAP = 2;
     private final int RES_TOTAL = 3;
-    private final int intento = 1;
+    private  int intento = 1;
     
     
     
@@ -83,6 +83,14 @@ public class ControladorLibro  implements ActionListener{
                 
             case "COMPROBAR":
                 comprobar();
+                break;
+                
+            case "NUEVO_INTENTO":
+                nuevoIntento();
+                
+            case "CAPITULOS":
+                irACapitulos();
+                break;
                 
             
         }
@@ -150,6 +158,14 @@ public class ControladorLibro  implements ActionListener{
                 
             case ACTIVIDAD:
                 mostrarActividad(p.cap, p.act);
+                break;
+                
+            case RES_CAP:
+                mostrarResultadosCapitulo(p.cap);
+                break;
+                
+            case RES_TOTAL:
+                mostrarResultadosTotales();
                 break;
         }
         
@@ -254,6 +270,96 @@ public class ControladorLibro  implements ActionListener{
         
         
         
+        
+        
+    }
+    
+        private int porcentaje(int aciertos, int respondidas)
+    {
+        if (respondidas == 0)
+        {
+            return 0;
+        }
+        return (int) Math.round(aciertos * 100.0 / respondidas);
+    }
+
+    private String[] filaCapitulo(int c)
+    {
+        int respondidas = resultados.cantRespuestas(c);
+        int aciertos = resultados.getAciertos(c);
+        return new String[]{
+            libro.getLeccion(c).getTitulo(),
+            respondidas + "/" + libro.getLeccion(c).totalEjercicios(),
+            String.valueOf(aciertos),
+            String.valueOf(respondidas - aciertos),
+            porcentaje(aciertos, respondidas) + "%"
+        };
+    }
+
+    private void mostrarResultadosCapitulo(int c)
+    {
+        int respondidas = resultados.cantRespuestas(c);
+        int aciertos = resultados.getAciertos(c);
+        vLibro.mostrarResultados("Resultados del capítulo " + (c + 1),
+                new String[][]{filaCapitulo(c)},
+                respondidas, aciertos, respondidas - aciertos,
+                porcentaje(aciertos, respondidas), intento);
+    }
+
+    private void mostrarResultadosTotales()
+    {
+        String[][] filas = new String[libro.totalLecciones()][];
+        for (int c = 0; c < filas.length; c++)
+        {
+            filas[c] = filaCapitulo(c);
+        }
+        int respondidas = totalRespondidas();
+        int aciertos = totalAciertos();
+        vLibro.mostrarResultados("Resultados generales", filas,
+                respondidas, aciertos, respondidas - aciertos,
+                porcentaje(aciertos, respondidas), intento);
+    }
+
+    private void nuevoIntento()
+    {
+        if (vLibro.confirmar("¿Iniciar un nuevo intento? Se borrarán las respuestas actuales."))
+        {
+            crearResultados();     // matrices nuevas y vacías
+            intento++;
+            irAPagina(0);          // en el paso 8 esto cambia a irACapitulos()
+        }
+    }
+    
+        private void irACapitulos()
+    {
+        int n = libro.totalLecciones();
+        String[] titulos = new String[n];
+        String[] objetivos = new String[n];
+        String[] progreso = new String[n];
+        for (int c = 0; c < n; c++)
+        {
+            Leccion leccion = libro.getLeccion(c);
+            titulos[c] = leccion.getTitulo();
+            objetivos[c] = leccion.getTexto()[0];
+            progreso[c] = resultados.cantRespuestas(c) + " de "
+                    + leccion.totalEjercicios() + " actividades respondidas";
+        }
+        vLibro.mostrarCapitulos(titulos, objetivos, progreso);
+        vLibro.setNavegacion(false, false);
+    }
+
+    private void irACapitulo(int c)
+    {
+        for (int i = 0; i < paginas.size(); i++)
+        {
+            Pagina p = paginas.get(i);
+            if (p.tipo == LECCION && p.cap == c)
+            {
+                irAPagina(i);
+                return;
+            }
+        }
+        vLibro.mostrarMensaje("No se encontró ese capítulo.");
     }
     
     

@@ -26,11 +26,29 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         pnlCentro.setLayout(new java.awt.CardLayout());
         pnlCentro.add(pnlLeccion, "LECCION");
         pnlCentro.add(pnlActividad, "ACTIVIDAD");
+        pnlCentro.add(pnlCapitulos, "CAPITULOS");
+        pnlCentro.add(pnlResultados1, "RESULTADOS");
+                // Reacomodar el panel de actividades para que todo quepa en el área visible
+        pnlActividad.setLayout(null);
+        lblEncabezado.setBounds(30, 15,
+                lblEncabezado.getPreferredSize().width, lblEncabezado.getPreferredSize().height);
+        jScrollPane4.setBounds(20, 60, 760, 90);      // enunciado
+        pnlOpciones.setBounds(20, 160, 760, 100);
+        txtRespuesta.setBounds(20, 270, 760, 40);
+        jScrollPane5.setBounds(20, 320, 760, 70);     // txtRetro
+        btnComprobar.setBounds(610, 400,
+                btnComprobar.getPreferredSize().width, btnComprobar.getPreferredSize().height);
+                lblContadores.setForeground(java.awt.Color.WHITE);
+        lblContadores.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        lblContadores.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblContadores.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblContadores.setBounds(20, 403, 440, 35);
+        pnlActividad.setPreferredSize(new java.awt.Dimension(820, 500));
         pnlOpciones.setLayout(new javax.swing.BoxLayout(pnlOpciones, javax.swing.BoxLayout.Y_AXIS));
 
         // Mantener la navegación por delante
-        getContentPane().setComponentZOrder(pnlNavegacion, 0);
-        pnlNavegacion.setVisible(true);
+        //getContentPane().setComponentZOrder(pnlNavegacion, 0);
+        //pnlNavegacion.setVisible(true);
 
         getContentPane().setLayout(new java.awt.BorderLayout());
 
@@ -53,7 +71,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
                 new java.awt.GridLayout(1, 3, 10, 0)
         );
 
-        setSize(840, 620);
+        setSize(840, 621);
         setLocationRelativeTo(null);
         setResizable(false);
     }
@@ -103,6 +121,33 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
     public void mostrarMensaje(String texto) {
         JOptionPane.showMessageDialog(null, texto);
+    }
+    
+        public void mostrarResultados(String titulo, String[][] filas, int respondidas,
+                                  int aciertos, int errores, int porcentaje, int intento)
+    {
+        lblResTitulo.setText(titulo + "  (intento " + intento + ")");
+        lblRespondidas.setText("Total respondido: " + respondidas);
+        lblAciertos.setText("Aciertos: " + aciertos);
+        lblErrores.setText("Errores: " + errores);
+        lblPorcentaje.setText("Desempeño: " + porcentaje + "%");
+
+        String[] columnas = {"Capítulo", "Respondidas", "Aciertos", "Errores", "Desempeño"};
+        tblResultados.setModel(new javax.swing.table.DefaultTableModel(filas, columnas)
+        {
+            @Override
+            public boolean isCellEditable(int fila, int columna)
+            {
+                return false;
+            }
+        });
+        mostrarPantalla("RESULTADOS");
+    }
+
+    public boolean confirmar(String texto)
+    {
+        return JOptionPane.showConfirmDialog(this, texto, "Confirmar",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
     }
 
     public void setNavegacion(boolean anterior, boolean siguiente) {
@@ -157,6 +202,26 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
     public void actualizarContadores(int aciertos, int errores) {
         lblContadores.setText("Aciertos: " + aciertos + " Errores: " + errores);
     }
+    
+        public void mostrarCapitulos(String[] titulos, String[] objetivos, String[] progreso)
+    {
+        javax.swing.JButton[] botones = {btnCapitulo1, btnCapitulo2, btnCapitulo3};
+        javax.swing.JLabel[] detalles = {lblDetalle1, lblDetalle2, lblDetalle3};
+        for (int i = 0; i < botones.length; i++)
+        {
+            boolean existe = i < titulos.length;
+            botones[i].setVisible(existe);
+            detalles[i].setVisible(existe);
+            if (existe)
+            {
+                detalles[i].setText("<html>" + titulos[i] + "<br>" + objetivos[i]
+                        + "<br><b>" + progreso[i] + "</b></html>");
+            }
+        }
+        mostrarPantalla("CAPITULOS");
+    }
+
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -170,12 +235,13 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         pnlResultados1 = new javax.swing.JPanel();
         lblResTitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblResultados = new javax.swing.JTable();
         lblRespondidas = new javax.swing.JLabel();
         lblAciertos = new javax.swing.JLabel();
         lblErrores = new javax.swing.JLabel();
         lblPorcentaje = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        btnVolverCapitulos = new javax.swing.JButton();
+        btnNuevoIntento1 = new javax.swing.JButton();
         pnlCentro = new javax.swing.JPanel();
         pnlLeccion = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
@@ -213,18 +279,18 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         lblResTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblResTitulo.setText("ResTitulo");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblResultados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Title 1", "Title 2", "Title 3"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblResultados);
 
         lblRespondidas.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblRespondidas.setForeground(new java.awt.Color(255, 255, 255));
@@ -242,8 +308,11 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         lblPorcentaje.setForeground(new java.awt.Color(255, 255, 255));
         lblPorcentaje.setText("Porcentaje");
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton1.setText("Nuevo Intento");
+        btnVolverCapitulos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnVolverCapitulos.setText("Capitulos");
+
+        btnNuevoIntento1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnNuevoIntento1.setText("Nuevo Intento");
 
         javax.swing.GroupLayout pnlResultados1Layout = new javax.swing.GroupLayout(pnlResultados1);
         pnlResultados1.setLayout(pnlResultados1Layout);
@@ -268,9 +337,14 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
                                         .addGap(111, 111, 111)
                                         .addComponent(lblAciertos, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(23, 23, 23)))))
+                                .addComponent(btnVolverCapitulos, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(15, 15, 15)))))
                 .addContainerGap(25, Short.MAX_VALUE))
+            .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlResultados1Layout.createSequentialGroup()
+                    .addContainerGap(596, Short.MAX_VALUE)
+                    .addComponent(btnNuevoIntento1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(40, 40, 40)))
         );
         pnlResultados1Layout.setVerticalGroup(
             pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -283,12 +357,21 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
                 .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRespondidas)
                     .addComponent(lblAciertos))
-                .addGap(10, 10, 10)
-                .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPorcentaje)
-                    .addComponent(lblErrores)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(348, Short.MAX_VALUE))
+                .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlResultados1Layout.createSequentialGroup()
+                        .addGap(32, 32, 32)
+                        .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblPorcentaje)
+                            .addComponent(lblErrores)))
+                    .addGroup(pnlResultados1Layout.createSequentialGroup()
+                        .addGap(42, 42, 42)
+                        .addComponent(btnVolverCapitulos, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(316, Short.MAX_VALUE))
+            .addGroup(pnlResultados1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlResultados1Layout.createSequentialGroup()
+                    .addGap(286, 286, 286)
+                    .addComponent(btnNuevoIntento1, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(383, Short.MAX_VALUE)))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -591,12 +674,22 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         btnAnterior.setActionCommand("ANTERIOR");
         btnMenu.setActionCommand("MENU");
         btnComprobar.setActionCommand("COMPROBAR");
+        btnCapitulo1.setActionCommand("CAP_0");
+        btnCapitulo2.setActionCommand("CAP_1");
+        btnCapitulo3.setActionCommand("CAP_2");
+        btnVolverCapitulos.setActionCommand("NUEVO_INTENTO");
+        btnVolverCapitulos.setActionCommand("CAPITULOS");
 
         btnSiguiente.addActionListener(listener);
         btnAnterior.addActionListener(listener);
         btnMenu.addActionListener(listener);
         btnComprobar.addActionListener(listener);
-
+        btnCapitulo1.addActionListener(listener);
+        btnCapitulo2.addActionListener(listener);
+        btnCapitulo3.addActionListener(listener);
+        btnVolverCapitulos.addActionListener(listener);
+        btnVolverCapitulos.addActionListener(listener);
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -606,14 +699,14 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
     private javax.swing.JButton btnCapitulo3;
     private javax.swing.JButton btnComprobar;
     private javax.swing.JButton btnMenu;
+    private javax.swing.JButton btnNuevoIntento1;
     private javax.swing.JButton btnSiguiente;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnVolverCapitulos;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblAciertos;
     private javax.swing.JLabel lblContadores;
     private javax.swing.JLabel lblDetalle1;
@@ -633,6 +726,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
     private javax.swing.JPanel pnlNavegacion;
     private javax.swing.JPanel pnlOpciones;
     private javax.swing.JPanel pnlResultados1;
+    private javax.swing.JTable tblResultados;
     private javax.swing.JTextArea txtEjemplo;
     private javax.swing.JTextArea txtEnunciado;
     private javax.swing.JTextArea txtExplicacion;
