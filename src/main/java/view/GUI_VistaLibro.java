@@ -241,7 +241,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
                     .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 799, Short.MAX_VALUE)
                         .addComponent(jScrollPane1)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(23, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLeccionLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnComprobar, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -318,10 +318,8 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         pnlCentro.add(pnlActividad, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 820, -1));
 
-        getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
-
         pnlNavegacion.setBackground(new java.awt.Color(8, 28, 51));
-        pnlNavegacion.setLayout(new java.awt.GridLayout());
+        pnlNavegacion.setLayout(new java.awt.GridLayout(1, 0));
 
         btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnAnterior.png"))); // NOI18N
         btnAnterior.setBorderPainted(false);
@@ -349,7 +347,9 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
         pnlNavegacion.add(btnSiguiente);
 
-        getContentPane().add(pnlNavegacion, java.awt.BorderLayout.PAGE_START);
+        pnlCentro.add(pnlNavegacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
