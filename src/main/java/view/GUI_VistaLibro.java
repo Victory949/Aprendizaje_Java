@@ -304,6 +304,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         jScrollPane3.setForeground(new java.awt.Color(255, 255, 255));
 
+        txtEjemplo.setEditable(false);
         txtEjemplo.setBackground(new java.awt.Color(40, 84, 107));
         txtEjemplo.setColumns(20);
         txtEjemplo.setForeground(new java.awt.Color(255, 255, 255));
@@ -313,12 +314,14 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         jScrollPane2.setBackground(new java.awt.Color(39, 84, 107));
         jScrollPane2.setForeground(new java.awt.Color(255, 255, 255));
 
+        txtExplicacion.setEditable(false);
         txtExplicacion.setBackground(new java.awt.Color(40, 84, 107));
         txtExplicacion.setColumns(20);
         txtExplicacion.setForeground(new java.awt.Color(255, 255, 255));
         txtExplicacion.setRows(5);
         jScrollPane2.setViewportView(txtExplicacion);
 
+        txtObjetivo.setEditable(false);
         txtObjetivo.setBackground(new java.awt.Color(40, 84, 107));
         txtObjetivo.setColumns(20);
         txtObjetivo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -372,6 +375,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         jScrollPane4.setBackground(new java.awt.Color(40, 84, 107));
 
+        txtEnunciado.setEditable(false);
         txtEnunciado.setBackground(new java.awt.Color(40, 84, 107));
         txtEnunciado.setColumns(20);
         txtEnunciado.setForeground(new java.awt.Color(255, 255, 255));

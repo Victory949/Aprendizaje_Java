@@ -56,6 +56,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         lblSubtitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/lblSubtitulo.png"))); // NOI18N
         jPanel1.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 190, 160, -1));
 
+        txtInformacion.setEditable(false);
         txtInformacion.setBackground(new java.awt.Color(18, 39, 58));
         txtInformacion.setColumns(20);
         txtInformacion.setForeground(new java.awt.Color(255, 255, 255));

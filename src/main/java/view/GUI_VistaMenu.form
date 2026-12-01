@@ -89,6 +89,7 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="txtInformacion">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="3a" green="27" red="12" type="rgb"/>
                 </Property>
