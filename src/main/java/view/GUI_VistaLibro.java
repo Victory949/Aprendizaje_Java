@@ -384,6 +384,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/lblTitulo.png"))); // NOI18N
+        lblTitulo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
         jScrollPane3.setForeground(new java.awt.Color(255, 255, 255));
 
@@ -660,7 +661,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         btnCapitulo1.setActionCommand("CAP_0");
         btnCapitulo2.setActionCommand("CAP_1");
         btnCapitulo3.setActionCommand("CAP_2");
-        btnVolverCapitulos.setActionCommand("NUEVO_INTENTO");
+        btnNuevoIntento1.setActionCommand("NUEVO_INTENTO");
         btnVolverCapitulos.setActionCommand("CAPITULOS");
 
         btnSiguiente.addActionListener(listener);
@@ -670,7 +671,7 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         btnCapitulo1.addActionListener(listener);
         btnCapitulo2.addActionListener(listener);
         btnCapitulo3.addActionListener(listener);
-        btnVolverCapitulos.addActionListener(listener);
+        btnNuevoIntento1.addActionListener(listener);
         btnVolverCapitulos.addActionListener(listener);
         
     }

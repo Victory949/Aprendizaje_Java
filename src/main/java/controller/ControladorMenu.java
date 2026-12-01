@@ -57,6 +57,16 @@ public class ControladorMenu implements ActionListener{
                 cjp.iniciar();
                 break;
                 
+                case "ACTIVIDADES":
+                     vMenu.setVisible(false);
+                    libro.abrirActividades();
+                break;
+
+                case "RESULTADOS":
+                     vMenu.setVisible(false);
+                     libro.abrirResultados();
+                break;
+                
         }
     }
     
@@ -65,5 +75,7 @@ public class ControladorMenu implements ActionListener{
         vMenu.setLocationRelativeTo(null);
         vMenu.setVisible(true);
     }
+    
+    
     
 }

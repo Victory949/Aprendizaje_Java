@@ -87,10 +87,19 @@ public class ControladorLibro  implements ActionListener{
                 
             case "NUEVO_INTENTO":
                 nuevoIntento();
+                break;
                 
             case "CAPITULOS":
                 irACapitulos();
                 break;
+                
+                default:
+                    if (e.getActionCommand().startsWith("CAP_"))
+                    {
+                      int c = Integer.parseInt(e.getActionCommand().substring(4));
+                      irACapitulo(c);
+                    }
+                     break;
                 
             
         }
@@ -130,6 +139,30 @@ public class ControladorLibro  implements ActionListener{
         vLibro.setLocationRelativeTo(null);
         vLibro.setVisible(true);
     }
+    
+    public void abrirActividades()
+    {
+    for (int i = 0; i < paginas.size(); i++)
+    {
+        if (paginas.get(i).tipo == ACTIVIDAD)
+        {
+            irAPagina(i);
+            break;
+        }
+    }
+    vLibro.setLocationRelativeTo(null);
+    vLibro.setVisible(true);
+    }
+    
+    public void abrirResultados()
+    {
+    irAPagina(paginas.size() - 1);
+    vLibro.setLocationRelativeTo(null);
+    vLibro.setVisible(true);
+    }
+    
+    
+    
     
     public void cerrar()
     {
