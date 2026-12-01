@@ -30,12 +30,12 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        btnSimulador = new javax.swing.JButton();
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
         btnIniciar1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtInformacion = new javax.swing.JTextArea();
-        btnSimulador = new javax.swing.JButton();
         btnMultijugador = new javax.swing.JButton();
         btnPlataformas = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -49,6 +49,11 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(16, 27, 45));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSimulador.setBackground(new java.awt.Color(51, 204, 255));
+        btnSimulador.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnSimulador.setText("Simulador");
+        jPanel1.add(btnSimulador, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 370, 120, 30));
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/lblTitulo.png"))); // NOI18N
@@ -75,15 +80,6 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         jScrollPane1.setViewportView(txtInformacion);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 407, 100));
-
-        btnSimulador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
-        btnSimulador.setBorderPainted(false);
-        btnSimulador.setContentAreaFilled(false);
-        btnSimulador.setFocusPainted(false);
-        btnSimulador.setFocusable(false);
-        btnSimulador.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
-        btnSimulador.addActionListener(this::btnSimuladorActionPerformed);
-        jPanel1.add(btnSimulador, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 360, 154, -1));
 
         btnMultijugador.setBackground(new java.awt.Color(51, 204, 255));
         btnMultijugador.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -139,10 +135,6 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnSimuladorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimuladorActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnSimuladorActionPerformed
 
     private void btnIniciar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciar1ActionPerformed
         // TODO add your handling code here:
