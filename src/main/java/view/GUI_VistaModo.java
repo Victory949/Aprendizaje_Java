@@ -79,69 +79,100 @@ public class GUI_VistaModo extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(760, 465));
+        setResizable(false);
 
-        pnlBack.setBackground(new java.awt.Color(30, 35, 65));
+        pnlBack.setBackground(new java.awt.Color(8, 28, 51));
         pnlBack.setPreferredSize(new java.awt.Dimension(760, 465));
         pnlBack.setLayout(null);
 
         lblTitulo.setFont(new java.awt.Font("Arial Black", 0, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitulo.setText("ELIGE TU MODO DE COMPETENCIA");
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/lblTitulo.png"))); // NOI18N
         pnlBack.add(lblTitulo);
-        lblTitulo.setBounds(145, 20, 463, 35);
+        lblTitulo.setBounds(150, 30, 463, 35);
 
         lblSubtitulo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblSubtitulo.setForeground(new java.awt.Color(255, 255, 255));
-        lblSubtitulo.setText("Arma la estrucuta antes que tu rival para ganar.");
+        lblSubtitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/lblSubtitulo.png"))); // NOI18N
         pnlBack.add(lblSubtitulo);
-        lblSubtitulo.setBounds(255, 61, 258, 14);
+        lblSubtitulo.setBounds(260, 80, 240, 14);
 
         tglModoIf.setBackground(new java.awt.Color(255, 255, 0));
         btngModos.add(tglModoIf);
         tglModoIf.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        tglModoIf.setText("IF");
+        tglModoIf.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoIf.png"))); // NOI18N
+        tglModoIf.setBorderPainted(false);
+        tglModoIf.setContentAreaFilled(false);
+        tglModoIf.setFocusPainted(false);
+        tglModoIf.setFocusable(false);
+        tglModoIf.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoIf_seleccionado.png"))); // NOI18N
         pnlBack.add(tglModoIf);
-        tglModoIf.setBounds(62, 138, 150, 25);
+        tglModoIf.setBounds(62, 138, 150, 32);
 
         tglModoIfElse.setBackground(new java.awt.Color(153, 0, 51));
         btngModos.add(tglModoIfElse);
         tglModoIfElse.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        tglModoIfElse.setText("IF-ELSE");
+        tglModoIfElse.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoIfElse.png"))); // NOI18N
+        tglModoIfElse.setBorderPainted(false);
+        tglModoIfElse.setContentAreaFilled(false);
+        tglModoIfElse.setFocusPainted(false);
+        tglModoIfElse.setFocusable(false);
+        tglModoIfElse.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoIfElse_seleccionado.png"))); // NOI18N
         pnlBack.add(tglModoIfElse);
-        tglModoIfElse.setBounds(310, 138, 150, 25);
+        tglModoIfElse.setBounds(310, 138, 150, 32);
 
         tglModoSwitch.setBackground(new java.awt.Color(0, 102, 102));
         btngModos.add(tglModoSwitch);
         tglModoSwitch.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        tglModoSwitch.setText("SWITCH");
+        tglModoSwitch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoSwitch.png"))); // NOI18N
+        tglModoSwitch.setBorderPainted(false);
+        tglModoSwitch.setContentAreaFilled(false);
+        tglModoSwitch.setFocusPainted(false);
+        tglModoSwitch.setFocusable(false);
+        tglModoSwitch.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/tglModoSwitch_seleccionado.png"))); // NOI18N
         pnlBack.add(tglModoSwitch);
-        tglModoSwitch.setBounds(543, 138, 150, 25);
+        tglModoSwitch.setBounds(543, 138, 150, 32);
 
         btnCrear.setBackground(new java.awt.Color(0, 102, 204));
         btnCrear.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
-        btnCrear.setText("CREAR PARTIDA");
+        btnCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/btnCrear.png"))); // NOI18N
         btnCrear.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnCrear.setBorderPainted(false);
+        btnCrear.setContentAreaFilled(false);
+        btnCrear.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCrear.setFocusPainted(false);
+        btnCrear.setFocusable(false);
+        btnCrear.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/btnCrear_seleccionado.png"))); // NOI18N
         pnlBack.add(btnCrear);
         btnCrear.setBounds(140, 211, 204, 78);
 
         btnUnirse.setBackground(new java.awt.Color(0, 102, 204));
         btnUnirse.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
-        btnUnirse.setText("UNIRSE");
+        btnUnirse.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/btnUnirse.png"))); // NOI18N
         btnUnirse.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnUnirse.setBorderPainted(false);
+        btnUnirse.setContentAreaFilled(false);
+        btnUnirse.setFocusPainted(false);
+        btnUnirse.setFocusable(false);
+        btnUnirse.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/btnUnirse_seleccionado.png"))); // NOI18N
         pnlBack.add(btnUnirse);
         btnUnirse.setBounds(400, 211, 204, 78);
 
+        txtIp.setBackground(new java.awt.Color(40, 84, 107));
         txtIp.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtIp.setForeground(new java.awt.Color(255, 255, 255));
         txtIp.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtIp.setText("Insertar Ip");
+        txtIp.addActionListener(this::txtIpActionPerformed);
         pnlBack.add(txtIp);
-        txtIp.setBounds(336, 316, 70, 20);
+        txtIp.setBounds(336, 316, 66, 20);
 
         lblPersonaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/quieto_diseno.png"))); // NOI18N
         pnlBack.add(lblPersonaje);
         lblPersonaje.setBounds(70, 380, 39, 43);
 
         lblSuelo.setBackground(new java.awt.Color(69, 0, 6));
+        lblSuelo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaModo/lblSuelo.png"))); // NOI18N
         lblSuelo.setOpaque(true);
         pnlBack.add(lblSuelo);
         lblSuelo.setBounds(0, 410, 963, 150);
@@ -156,13 +187,17 @@ public class GUI_VistaModo extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 464, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtIpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIpActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtIpActionPerformed
 
     /**
      * @param args the command line arguments

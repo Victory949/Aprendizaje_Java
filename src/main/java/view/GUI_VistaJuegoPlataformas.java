@@ -85,26 +85,30 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         lblMensaje = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
-        pnlBack.setBackground(new java.awt.Color(102, 204, 255));
+        pnlBack.setBackground(new java.awt.Color(9, 31, 51));
         pnlBack.setPreferredSize(new java.awt.Dimension(900, 560));
         pnlBack.setLayout(null);
 
-        lblPuntaje.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 0, 24)); // NOI18N
+        lblPuntaje.setFont(new java.awt.Font("Tw Cen MT Condensed Extra Bold", 1, 18)); // NOI18N
+        lblPuntaje.setForeground(new java.awt.Color(255, 255, 255));
         lblPuntaje.setText("Puntaje: 0");
         pnlBack.add(lblPuntaje);
         lblPuntaje.setBounds(10, 10, 200, 35);
 
         lblIndicaciones.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        lblIndicaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblIndicaciones.png"))); // NOI18N
         lblIndicaciones.setText("← → o A D: mover   |   ↑ W o Espacio: saltar (dos veces = acrobacia)   |   S o  ↓ : agacharse   |   E: recoger / colocar   |   R: reiniciar");
         pnlBack.add(lblIndicaciones);
-        lblIndicaciones.setBounds(20, 30, 835, 37);
+        lblIndicaciones.setBounds(40, 40, 835, 37);
 
         lblPersonaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/quieto_diseno.png"))); // NOI18N
         pnlBack.add(lblPersonaje);
-        lblPersonaje.setBounds(20, 480, 39, 43);
+        lblPersonaje.setBounds(20, 490, 39, 43);
 
         lblSuelo.setBackground(new java.awt.Color(69, 0, 6));
+        lblSuelo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblSuelo.png"))); // NOI18N
         lblSuelo.setOpaque(true);
         pnlBack.add(lblSuelo);
         lblSuelo.setBounds(0, 527, 963, 33);
@@ -113,9 +117,11 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         lblBloqueIf1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueIf1.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueIf1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueIf1.setText("IF");
-        lblBloqueIf1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueIf1.setOpaque(true);
+        lblBloqueIf1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueIf1.png"))); // NOI18N
+        lblBloqueIf1.setToolTipText("");
+        lblBloqueIf1.setFocusable(false);
+        lblBloqueIf1.setRequestFocusEnabled(false);
+        lblBloqueIf1.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueIf1);
         lblBloqueIf1.setBounds(130, 280, 83, 35);
 
@@ -123,9 +129,10 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         lblBloqueIf2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueIf2.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueIf2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueIf2.setText("IF");
-        lblBloqueIf2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueIf2.setOpaque(true);
+        lblBloqueIf2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueIf1.png"))); // NOI18N
+        lblBloqueIf2.setFocusable(false);
+        lblBloqueIf2.setRequestFocusEnabled(false);
+        lblBloqueIf2.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueIf2);
         lblBloqueIf2.setBounds(750, 180, 83, 35);
 
@@ -133,95 +140,108 @@ public class GUI_VistaJuegoPlataformas extends javax.swing.JFrame {
         lblBloqueIfElse1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueIfElse1.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueIfElse1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueIfElse1.setText("IF-ELSE");
-        lblBloqueIfElse1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueIfElse1.setOpaque(true);
+        lblBloqueIfElse1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueIfElse1.png"))); // NOI18N
+        lblBloqueIfElse1.setFocusable(false);
+        lblBloqueIfElse1.setRequestFocusEnabled(false);
+        lblBloqueIfElse1.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueIfElse1);
-        lblBloqueIfElse1.setBounds(290, 400, 83, 35);
+        lblBloqueIfElse1.setBounds(300, 390, 83, 35);
 
         lblBloqueIfElse2.setBackground(new java.awt.Color(204, 0, 102));
         lblBloqueIfElse2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueIfElse2.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueIfElse2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueIfElse2.setText("IF-ELSE");
-        lblBloqueIfElse2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueIfElse2.setOpaque(true);
+        lblBloqueIfElse2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueIfElse1.png"))); // NOI18N
+        lblBloqueIfElse2.setFocusable(false);
+        lblBloqueIfElse2.setRequestFocusEnabled(false);
+        lblBloqueIfElse2.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueIfElse2);
-        lblBloqueIfElse2.setBounds(760, 400, 83, 35);
+        lblBloqueIfElse2.setBounds(760, 390, 83, 35);
 
         lblBloqueSwitch1.setBackground(new java.awt.Color(0, 102, 102));
         lblBloqueSwitch1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueSwitch1.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueSwitch1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueSwitch1.setText("SWITCH");
-        lblBloqueSwitch1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueSwitch1.setOpaque(true);
+        lblBloqueSwitch1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueSwitch1.png"))); // NOI18N
+        lblBloqueSwitch1.setFocusable(false);
+        lblBloqueSwitch1.setRequestFocusEnabled(false);
+        lblBloqueSwitch1.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueSwitch1);
-        lblBloqueSwitch1.setBounds(440, 320, 83, 35);
+        lblBloqueSwitch1.setBounds(430, 320, 83, 35);
 
         lblBloqueSwitch2.setBackground(new java.awt.Color(0, 102, 102));
         lblBloqueSwitch2.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 12)); // NOI18N
         lblBloqueSwitch2.setForeground(new java.awt.Color(255, 255, 255));
         lblBloqueSwitch2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblBloqueSwitch2.setText("SWITCH");
-        lblBloqueSwitch2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        lblBloqueSwitch2.setOpaque(true);
+        lblBloqueSwitch2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblBloqueSwitch1.png"))); // NOI18N
+        lblBloqueSwitch2.setFocusable(false);
+        lblBloqueSwitch2.setRequestFocusEnabled(false);
+        lblBloqueSwitch2.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblBloqueSwitch2);
-        lblBloqueSwitch2.setBounds(410, 100, 83, 35);
+        lblBloqueSwitch2.setBounds(430, 90, 83, 35);
 
         lblZonaIf.setBackground(new java.awt.Color(255, 255, 255));
         lblZonaIf.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 8)); // NOI18N
-        lblZonaIf.setText("Se ejecuta solamente si la condición es veradera");
+        lblZonaIf.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblZonaIf.png"))); // NOI18N
         lblZonaIf.setToolTipText("");
-        lblZonaIf.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 1, 2, new java.awt.Color(204, 0, 0)));
-        lblZonaIf.setOpaque(true);
+        lblZonaIf.setFocusable(false);
+        lblZonaIf.setRequestFocusEnabled(false);
+        lblZonaIf.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblZonaIf);
         lblZonaIf.setBounds(90, 460, 250, 70);
 
         lblZonaIfElse.setBackground(new java.awt.Color(255, 255, 255));
         lblZonaIfElse.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 8)); // NOI18N
-        lblZonaIfElse.setText("Elige dos caminos depende de la condición");
+        lblZonaIfElse.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblZonaIfElse.png"))); // NOI18N
         lblZonaIfElse.setToolTipText("");
-        lblZonaIfElse.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 1, 2, new java.awt.Color(204, 0, 0)));
-        lblZonaIfElse.setOpaque(true);
+        lblZonaIfElse.setFocusable(false);
+        lblZonaIfElse.setRequestFocusEnabled(false);
+        lblZonaIfElse.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblZonaIfElse);
         lblZonaIfElse.setBounds(633, 460, 220, 70);
 
         lblZonaSwitch.setBackground(new java.awt.Color(255, 255, 255));
         lblZonaSwitch.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 8)); // NOI18N
-        lblZonaSwitch.setText("Compara una variables con difentes casos");
+        lblZonaSwitch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblZonaSwitch.png"))); // NOI18N
         lblZonaSwitch.setToolTipText("");
-        lblZonaSwitch.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 1, 2, new java.awt.Color(204, 0, 0)));
-        lblZonaSwitch.setOpaque(true);
+        lblZonaSwitch.setFocusable(false);
+        lblZonaSwitch.setRequestFocusEnabled(false);
+        lblZonaSwitch.setVerifyInputWhenFocusTarget(false);
         pnlBack.add(lblZonaSwitch);
         lblZonaSwitch.setBounds(390, 460, 220, 70);
 
         lblPlataforma1.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma1.setOpaque(true);
         pnlBack.add(lblPlataforma1);
         lblPlataforma1.setBounds(267, 430, 147, 18);
 
         lblPlataforma2.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma2.setOpaque(true);
         pnlBack.add(lblPlataforma2);
         lblPlataforma2.setBounds(715, 214, 147, 18);
 
         lblPlataforma3.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma3.setOpaque(true);
         pnlBack.add(lblPlataforma3);
         lblPlataforma3.setBounds(109, 315, 147, 18);
 
         lblPlataforma4.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma4.setOpaque(true);
         pnlBack.add(lblPlataforma4);
         lblPlataforma4.setBounds(727, 430, 147, 18);
 
         lblPlataforma5.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma5.setOpaque(true);
         pnlBack.add(lblPlataforma5);
         lblPlataforma5.setBounds(399, 356, 147, 18);
 
         lblPlataforma6.setBackground(new java.awt.Color(102, 51, 0));
+        lblPlataforma6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaJuegoPlataformas/lblPlataforma1.png"))); // NOI18N
         lblPlataforma6.setOpaque(true);
         pnlBack.add(lblPlataforma6);
         lblPlataforma6.setBounds(399, 131, 147, 18);

@@ -47,22 +47,28 @@ public class GUI_VistaResultadosCompetencia extends javax.swing.JFrame {
         btnVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
-        pnlBack.setBackground(new java.awt.Color(0, 0, 51));
+        pnlBack.setBackground(new java.awt.Color(8, 28, 51));
 
         lblResultado.setFont(new java.awt.Font("Arial Black", 0, 36)); // NOI18N
         lblResultado.setForeground(new java.awt.Color(255, 255, 255));
         lblResultado.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblResultado.setText("Resultado");
 
+        lblDetalle.setBackground(new java.awt.Color(40, 84, 107));
         lblDetalle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lblDetalle.setForeground(new java.awt.Color(255, 255, 255));
         lblDetalle.setText("DetalleResultado");
         lblDetalle.setOpaque(true);
 
         btnVolver.setBackground(new java.awt.Color(0, 51, 102));
         btnVolver.setFont(new java.awt.Font("Arial Black", 0, 24)); // NOI18N
         btnVolver.setForeground(new java.awt.Color(255, 255, 255));
-        btnVolver.setText("Volver");
+        btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaResultadosCompetencia/btnVolver.png"))); // NOI18N
+        btnVolver.setBorderPainted(false);
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaResultadosCompetencia/btnVolver_seleccionado.png"))); // NOI18N
 
         javax.swing.GroupLayout pnlBackLayout = new javax.swing.GroupLayout(pnlBack);
         pnlBack.setLayout(pnlBackLayout);

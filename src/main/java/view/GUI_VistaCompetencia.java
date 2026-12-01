@@ -85,95 +85,74 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
-        lblModo = new javax.swing.JLabel();
         lblTiempo = new javax.swing.JLabel();
         lblObjetivo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtCodigo = new javax.swing.JTextArea();
         btnTerminar = new javax.swing.JButton();
+        lblModo = new javax.swing.JLabel();
         lblJugador = new javax.swing.JLabel();
         lblMensaje = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         pnlBack.setBackground(new java.awt.Color(0, 0, 51));
-
-        lblModo.setBackground(new java.awt.Color(255, 255, 255));
-        lblModo.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        lblModo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblModo.setText("Modo");
-        lblModo.setOpaque(true);
+        pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTiempo.setFont(new java.awt.Font("Arial Black", 0, 24)); // NOI18N
         lblTiempo.setForeground(new java.awt.Color(255, 255, 255));
-        lblTiempo.setText("Tiempo");
+        lblTiempo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblTiempo.png"))); // NOI18N
+        pnlBack.add(lblTiempo, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 70, 450, -1));
 
         lblObjetivo.setBackground(new java.awt.Color(0, 51, 255));
         lblObjetivo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblObjetivo.setForeground(new java.awt.Color(255, 255, 255));
-        lblObjetivo.setText("Objetivo");
-        lblObjetivo.setOpaque(true);
+        lblObjetivo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblObjetivo.png"))); // NOI18N
+        lblObjetivo.setFocusable(false);
+        pnlBack.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 460, 47));
 
-        txtCodigo.setBackground(new java.awt.Color(102, 102, 255));
+        txtCodigo.setBackground(new java.awt.Color(69, 95, 122));
         txtCodigo.setColumns(20);
         txtCodigo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCodigo.setRows(5);
         jScrollPane1.setViewportView(txtCodigo);
 
-        btnTerminar.setBackground(new java.awt.Color(51, 51, 255));
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, 440, 200));
+
+        btnTerminar.setBackground(new java.awt.Color(242, 242, 242));
         btnTerminar.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
-        btnTerminar.setText("TERMINAR");
+        btnTerminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/btnTerminar.png"))); // NOI18N
+        btnTerminar.setBorder(null);
+        btnTerminar.setBorderPainted(false);
+        btnTerminar.setContentAreaFilled(false);
+        btnTerminar.setFocusPainted(false);
+        btnTerminar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/btnTerminar_seleccionado.png"))); // NOI18N
+        pnlBack.add(btnTerminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 380, 110, -1));
+
+        lblModo.setBackground(new java.awt.Color(255, 255, 255));
+        lblModo.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        lblModo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblModo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblModo.png"))); // NOI18N
+        lblModo.setToolTipText("");
+        lblModo.setFocusable(false);
+        lblModo.setRequestFocusEnabled(false);
+        lblModo.setVerifyInputWhenFocusTarget(false);
+        pnlBack.add(lblModo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
 
         lblJugador.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18)); // NOI18N
         lblJugador.setForeground(new java.awt.Color(255, 255, 255));
-        lblJugador.setText("Jugador");
+        lblJugador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblJugador.png"))); // NOI18N
+        pnlBack.add(lblJugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 30, 450, -1));
 
         lblMensaje.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblMensaje.setForeground(new java.awt.Color(255, 255, 255));
+        lblMensaje.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/lblMensaje.png"))); // NOI18N
+        pnlBack.add(lblMensaje, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, -1, -1));
 
-        javax.swing.GroupLayout pnlBackLayout = new javax.swing.GroupLayout(pnlBack);
-        pnlBack.setLayout(pnlBackLayout);
-        pnlBackLayout.setHorizontalGroup(
-            pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
-                .addGap(83, 83, 83)
-                .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 433, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnTerminar, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(22, 22, 22))
-            .addGroup(pnlBackLayout.createSequentialGroup()
-                .addGap(31, 31, 31)
-                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(pnlBackLayout.createSequentialGroup()
-                        .addComponent(lblModo, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(28, 28, 28)
-                        .addComponent(lblTiempo)
-                        .addGap(337, 337, 337)
-                        .addComponent(lblJugador))
-                    .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(lblObjetivo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 608, Short.MAX_VALUE)))
-                .addContainerGap(39, Short.MAX_VALUE))
-        );
-        pnlBackLayout.setVerticalGroup(
-            pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlBackLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblModo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblJugador)
-                        .addComponent(lblTiempo)))
-                .addGap(30, 30, 30)
-                .addComponent(lblObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
-                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnTerminar, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-                    .addComponent(lblMensaje, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(16, 16, 16))
-        );
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaCompetencia/pnlBack.png"))); // NOI18N
+        pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -30, 660, 470));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -199,6 +178,7 @@ public class GUI_VistaCompetencia extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnTerminar;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblJugador;
     private javax.swing.JLabel lblMensaje;

@@ -169,75 +169,138 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
         txtExplicacion = new javax.swing.JTextArea();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtObjetivo = new javax.swing.JTextArea();
+        btnComprobar = new javax.swing.JButton();
+        pnlNavegacion = new javax.swing.JPanel();
+        btnAnterior = new javax.swing.JButton();
+        btnMenu = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
         pnlActividad = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
         txtEnunciado = new javax.swing.JTextArea();
         lblEncabezado = new javax.swing.JLabel();
         pnlOpciones = new javax.swing.JPanel();
         txtRespuesta = new javax.swing.JTextField();
-        btnComprobar = new javax.swing.JButton();
         lblContadores = new javax.swing.JLabel();
         jScrollPane5 = new javax.swing.JScrollPane();
         txtRetro = new javax.swing.JTextArea();
-        pnlNavegacion = new javax.swing.JPanel();
-        btnAnterior = new javax.swing.JButton();
-        btnSiguiente = new javax.swing.JButton();
-        btnMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
-        pnlCentro.setLayout(new java.awt.CardLayout());
+        pnlCentro.setBackground(new java.awt.Color(4, 27, 50));
+        pnlCentro.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        pnlLeccion.setBackground(new java.awt.Color(8, 28, 51));
+
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/lblTitulo.png"))); // NOI18N
+
+        txtEjemplo.setBackground(new java.awt.Color(40, 84, 107));
         txtEjemplo.setColumns(20);
+        txtEjemplo.setForeground(new java.awt.Color(255, 255, 255));
         txtEjemplo.setRows(5);
         jScrollPane3.setViewportView(txtEjemplo);
 
+        jScrollPane2.setBackground(new java.awt.Color(39, 84, 107));
+
+        txtExplicacion.setBackground(new java.awt.Color(40, 84, 107));
         txtExplicacion.setColumns(20);
+        txtExplicacion.setForeground(new java.awt.Color(255, 255, 255));
         txtExplicacion.setRows(5);
         jScrollPane2.setViewportView(txtExplicacion);
 
+        jScrollPane1.setBackground(new java.awt.Color(40, 84, 107));
+
+        txtObjetivo.setBackground(new java.awt.Color(40, 84, 107));
         txtObjetivo.setColumns(20);
+        txtObjetivo.setForeground(new java.awt.Color(255, 255, 255));
         txtObjetivo.setRows(5);
+
+        btnComprobar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnComprobar.png"))); // NOI18N
+        btnComprobar.setBorderPainted(false);
+        btnComprobar.setContentAreaFilled(false);
+        btnComprobar.setFocusPainted(false);
+        btnComprobar.setFocusable(false);
+        btnComprobar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnComprobar_seleccionado.png"))); // NOI18N
+        btnComprobar.addActionListener(this::btnComprobarActionPerformed);
+
+        pnlNavegacion.setBackground(new java.awt.Color(8, 28, 51));
+        pnlNavegacion.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnAnterior.png"))); // NOI18N
+        btnAnterior.setBorderPainted(false);
+        btnAnterior.setContentAreaFilled(false);
+        btnAnterior.setFocusPainted(false);
+        btnAnterior.setFocusable(false);
+        btnAnterior.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnAnterior_seleccionado.png"))); // NOI18N
+        btnAnterior.addActionListener(this::btnAnteriorActionPerformed);
+        pnlNavegacion.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 30, 280, 49));
+
+        btnMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnMenu.png"))); // NOI18N
+        btnMenu.setBorderPainted(false);
+        btnMenu.setContentAreaFilled(false);
+        btnMenu.setFocusPainted(false);
+        btnMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnMenu_seleccionado.png"))); // NOI18N
+        btnMenu.addActionListener(this::btnMenuActionPerformed);
+        pnlNavegacion.add(btnMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 240, 50));
+
+        btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnSiguiente.png"))); // NOI18N
+        btnSiguiente.setBorderPainted(false);
+        btnSiguiente.setContentAreaFilled(false);
+        btnSiguiente.setFocusPainted(false);
+        btnSiguiente.setFocusable(false);
+        btnSiguiente.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/btnSiguiente_seleccionado.png"))); // NOI18N
+        btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
+        pnlNavegacion.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(555, 27, 250, 49));
 
         javax.swing.GroupLayout pnlLeccionLayout = new javax.swing.GroupLayout(pnlLeccion);
         pnlLeccion.setLayout(pnlLeccionLayout);
         pnlLeccionLayout.setHorizontalGroup(
             pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlLeccionLayout.createSequentialGroup()
-                .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addContainerGap()
+                .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlLeccionLayout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 595, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(204, 204, 204))
-                    .addGroup(pnlLeccionLayout.createSequentialGroup()
-                        .addContainerGap()
                         .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2)
-                            .addComponent(txtObjetivo)
-                            .addComponent(jScrollPane3))))
-                .addGap(900, 900, 900)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 489, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 801, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlLeccionLayout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 595, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, 799, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 799, Short.MAX_VALUE)
+                                .addComponent(jScrollPane1)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLeccionLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLeccionLayout.createSequentialGroup()
+                                .addComponent(btnComprobar, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(82, 82, 82))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLeccionLayout.createSequentialGroup()
+                                .addComponent(pnlNavegacion, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap())))))
         );
         pnlLeccionLayout.setVerticalGroup(
             pnlLeccionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlLeccionLayout.createSequentialGroup()
-                .addGap(206, 206, 206)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLeccionLayout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)
+                .addGap(79, 79, 79)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(txtObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(txtObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(62, 62, 62)
+                .addComponent(btnComprobar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(pnlNavegacion, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(248, 248, 248))
         );
 
-        pnlCentro.add(pnlLeccion, "card2");
+        pnlCentro.add(pnlLeccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -10, 830, 810));
 
         pnlActividad.setMinimumSize(new java.awt.Dimension(810, 640));
         pnlActividad.setPreferredSize(new java.awt.Dimension(810, 800));
@@ -249,91 +312,55 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
 
         pnlActividad.add(jScrollPane4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 760, 140));
 
-        lblEncabezado.setText("lblEncabezado");
-        pnlActividad.add(lblEncabezado, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 770, 70));
+        lblEncabezado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/lblEncabezado.png"))); // NOI18N
+        pnlActividad.add(lblEncabezado, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout pnlOpcionesLayout = new javax.swing.GroupLayout(pnlOpciones);
         pnlOpciones.setLayout(pnlOpcionesLayout);
         pnlOpcionesLayout.setHorizontalGroup(
             pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 790, Short.MAX_VALUE)
         );
         pnlOpcionesLayout.setVerticalGroup(
             pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 180, Short.MAX_VALUE)
         );
 
-        pnlActividad.add(pnlOpciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 270, 760, 170));
+        pnlActividad.add(pnlOpciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, 790, 180));
 
         txtRespuesta.setText("jTextField1");
         txtRespuesta.addActionListener(this::txtRespuestaActionPerformed);
-        pnlActividad.add(txtRespuesta, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 460, 750, 110));
+        pnlActividad.add(txtRespuesta, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 520, 790, 180));
 
-        btnComprobar.setText("Comprobar");
-        pnlActividad.add(btnComprobar, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 750, 250, 42));
-
-        lblContadores.setText("lblContadores");
-        pnlActividad.add(lblContadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 740, 260, 60));
+        lblContadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaLibro/lblContadores.png"))); // NOI18N
+        lblContadores.setFocusable(false);
+        lblContadores.setRequestFocusEnabled(false);
+        lblContadores.setVerifyInputWhenFocusTarget(false);
+        pnlActividad.add(lblContadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 890, 572, 64));
 
         txtRetro.setEditable(false);
         txtRetro.setColumns(20);
         txtRetro.setRows(5);
         jScrollPane5.setViewportView(txtRetro);
 
-        pnlActividad.add(jScrollPane5, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 580, 750, 160));
+        pnlActividad.add(jScrollPane5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 580, 780, 160));
 
-        pnlCentro.add(pnlActividad, "card3");
-
-        btnAnterior.setText("Anterior");
-        btnAnterior.addActionListener(this::btnAnteriorActionPerformed);
-
-        btnSiguiente.setText("Siguiente");
-
-        btnMenu.setText("Menu");
-
-        javax.swing.GroupLayout pnlNavegacionLayout = new javax.swing.GroupLayout(pnlNavegacion);
-        pnlNavegacion.setLayout(pnlNavegacionLayout);
-        pnlNavegacionLayout.setHorizontalGroup(
-            pnlNavegacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlNavegacionLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15))
-        );
-        pnlNavegacionLayout.setVerticalGroup(
-            pnlNavegacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlNavegacionLayout.createSequentialGroup()
-                .addContainerGap(66, Short.MAX_VALUE)
-                .addGroup(pnlNavegacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(23, 23, 23))
-        );
+        pnlCentro.add(pnlActividad, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 820, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlNavegacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlCentro, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(323, 323, 323))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlCentro, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addComponent(pnlCentro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pnlNavegacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -346,6 +373,18 @@ public class GUI_VistaLibro extends javax.swing.JFrame {
     private void txtRespuestaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRespuestaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtRespuestaActionPerformed
+
+    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSiguienteActionPerformed
+
+    private void btnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnMenuActionPerformed
+
+    private void btnComprobarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComprobarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnComprobarActionPerformed
 
     /**
      * @param args the command line arguments
