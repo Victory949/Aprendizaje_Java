@@ -50,18 +50,44 @@ public class GUI_VistaSimulador extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jPanel1.setBackground(new java.awt.Color(8, 28, 51));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblTitulo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Simulador de estructuras de control");
+        jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 6, 820, 53));
 
+        lblEstructura.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblEstructura.setForeground(new java.awt.Color(255, 255, 255));
         lblEstructura.setText("Estructura:");
+        jPanel1.add(lblEstructura, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 71, 108, 33));
 
+        cmbTipo.setBackground(new java.awt.Color(40, 84, 107));
+        cmbTipo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbTipo.setForeground(new java.awt.Color(255, 255, 255));
         cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel1.add(cmbTipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 76, 142, -1));
 
+        lblValor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblValor.setForeground(new java.awt.Color(255, 255, 255));
         lblValor.setText("Valor:");
+        jPanel1.add(lblValor, new org.netbeans.lib.awtextra.AbsoluteConstraints(467, 79, 39, -1));
 
+        txtValor.setBackground(new java.awt.Color(40, 84, 107));
+        txtValor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtValor.setForeground(new java.awt.Color(255, 255, 255));
         txtValor.setText("85");
+        jPanel1.add(txtValor, new org.netbeans.lib.awtextra.AbsoluteConstraints(512, 76, 108, -1));
 
-        btnSimular.setText("Simular");
+        btnSimular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaSimulador/btnEjecutar.png"))); // NOI18N
+        btnSimular.setContentAreaFilled(false);
+        btnSimular.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaSimulador/btnEjecutar_seleccionado.png"))); // NOI18N
+        jPanel1.add(btnSimular, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 70, 130, 40));
 
+        lstCodigo.setBackground(new java.awt.Color(0, 0, 51));
+        lstCodigo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lstCodigo.setForeground(new java.awt.Color(255, 255, 255));
         lstCodigo.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
             public int getSize() { return strings.length; }
@@ -69,78 +95,39 @@ public class GUI_VistaSimulador extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(lstCodigo);
 
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(57, 146, 345, 357));
+
         txtSalida.setEditable(false);
+        txtSalida.setBackground(new java.awt.Color(0, 0, 51));
         txtSalida.setColumns(20);
+        txtSalida.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtSalida.setForeground(new java.awt.Color(255, 255, 255));
         txtSalida.setLineWrap(true);
         txtSalida.setRows(5);
         txtSalida.setText("Salida");
         jScrollPane2.setViewportView(txtSalida);
 
+        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(479, 146, 197, 64));
+
         txtExplicacion.setEditable(false);
+        txtExplicacion.setBackground(new java.awt.Color(0, 0, 51));
         txtExplicacion.setColumns(20);
+        txtExplicacion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtExplicacion.setForeground(new java.awt.Color(255, 255, 255));
         txtExplicacion.setLineWrap(true);
         txtExplicacion.setRows(5);
         txtExplicacion.setText("Explicacion\n");
         txtExplicacion.setWrapStyleWord(true);
         jScrollPane3.setViewportView(txtExplicacion);
 
-        btnMenu.setText("Menu");
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(479, 245, 356, 226));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(lblEstructura, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(185, 185, 185)
-                                .addComponent(lblValor, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtValor, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(27, 27, 27)
-                                .addComponent(btnSimular, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(77, 77, 77)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 356, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(11, 11, 11))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(309, 309, 309)
-                        .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 262, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(20, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblEstructura, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblValor)
-                    .addComponent(txtValor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSimular))
-                .addGap(42, 42, 42)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 357, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 79, Short.MAX_VALUE)
-                .addComponent(btnMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
-        );
+        btnMenu.setBackground(new java.awt.Color(8, 28, 51));
+        btnMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaSimulador/btnMenu.png"))); // NOI18N
+        btnMenu.setBorderPainted(false);
+        btnMenu.setContentAreaFilled(false);
+        btnMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaSimulador/btnMenu_seleccionado.png"))); // NOI18N
+        jPanel1.add(btnMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(309, 582, 262, 38));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

@@ -156,9 +156,9 @@ public class ControladorLibro  implements ActionListener{
     
     public void abrirResultados()
     {
-    irAPagina(paginas.size() - 1);
-    vLibro.setLocationRelativeTo(null);
-    vLibro.setVisible(true);
+        irAPagina(paginas.size() - 1);
+        vLibro.setLocationRelativeTo(null);
+        vLibro.setVisible(true);
     }
     
     

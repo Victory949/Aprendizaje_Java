@@ -33,7 +33,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnSimulador = new javax.swing.JButton();
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
-        btnIniciar1 = new javax.swing.JButton();
+        btnIniciar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtInformacion = new javax.swing.JTextArea();
         btnMultijugador = new javax.swing.JButton();
@@ -62,14 +62,14 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         lblSubtitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/lblSubtitulo.png"))); // NOI18N
         jPanel1.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 190, 160, -1));
 
-        btnIniciar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
-        btnIniciar1.setBorderPainted(false);
-        btnIniciar1.setContentAreaFilled(false);
-        btnIniciar1.setFocusPainted(false);
-        btnIniciar1.setFocusable(false);
-        btnIniciar1.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
-        btnIniciar1.addActionListener(this::btnIniciar1ActionPerformed);
-        jPanel1.add(btnIniciar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 154, -1));
+        btnIniciar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar.png"))); // NOI18N
+        btnIniciar.setBorderPainted(false);
+        btnIniciar.setContentAreaFilled(false);
+        btnIniciar.setFocusPainted(false);
+        btnIniciar.setFocusable(false);
+        btnIniciar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/GUI_VistaMenu/btnIniciar_seleccionado.png"))); // NOI18N
+        btnIniciar.addActionListener(this::btnIniciarActionPerformed);
+        jPanel1.add(btnIniciar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 154, -1));
 
         txtInformacion.setEditable(false);
         txtInformacion.setBackground(new java.awt.Color(18, 39, 58));
@@ -136,9 +136,9 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnIniciar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciar1ActionPerformed
+    private void btnIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnIniciar1ActionPerformed
+    }//GEN-LAST:event_btnIniciarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -147,7 +147,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
     
     public void addMenuListener(ActionListener listener)
     {
-        btnSimulador.setActionCommand("INICIAR");
+        btnIniciar.setActionCommand("INICIAR");
         btnSalir.setActionCommand("SALIR");
         btnActividades.setActionCommand("ACTIVIDADES");
         btnResultados.setActionCommand("RESULTADOS");
@@ -156,7 +156,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
         btnSimulador.setActionCommand("SIMULADOR");
         
         
-        btnSimulador.addActionListener(listener);
+        btnIniciar.addActionListener(listener);
         btnSalir.addActionListener(listener);
         btnActividades.addActionListener(listener);
         btnResultados.addActionListener(listener);
@@ -169,7 +169,7 @@ public class GUI_VistaMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActividades;
-    private javax.swing.JButton btnIniciar1;
+    private javax.swing.JButton btnIniciar;
     private javax.swing.JButton btnMultijugador;
     private javax.swing.JButton btnPlataformas;
     private javax.swing.JButton btnResultados;
